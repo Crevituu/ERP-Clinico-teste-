@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Healix – ERP Clínico</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<div class="app">
+
+  <div class="sb-overlay" id="sbOverlay"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-wrap">
+        <img src="assets/img/logo.png" alt="Healix"
+             onerror="this.style.display='none';this.parentElement.innerHTML='&lt;i class=&quot;fas fa-heartbeat&quot; style=&quot;font-size:1.25rem;color:#A5D6A7&quot;&gt;&lt;/i&gt;'"/>
+      </div>
+      <div class="sidebar-brand">
+        <div class="sidebar-title">Healix</div>
+        <div class="sidebar-sub">Gestão Integrada</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Principal</div>
+        <a class="nav-item active" data-page="dashboard"><i class="fas fa-th-large"></i><span class="label">Dashboard</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Gestão</div>
+        <a class="nav-item" data-page="agendamentos"><i class="fas fa-calendar-check"></i><span class="label">Agendamentos</span><span class="nav-badge">0</span></a>
+        <a class="nav-item" data-page="pacientes"><i class="fas fa-users"></i><span class="label">Pacientes</span></a>
+        <a class="nav-item" data-page="profissionais"><i class="fas fa-user-md"></i><span class="label">Profissionais</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Cadastros</div>
+        <a class="nav-item" data-page="procedimentos"><i class="fas fa-stethoscope"></i><span class="label">Procedimentos</span></a>
+        <a class="nav-item" data-page="convenios"><i class="fas fa-file-medical"></i><span class="label">Convênios</span></a>
+        <a class="nav-item" data-page="usuarios"><i class="fas fa-user-cog"></i><span class="label">Usuários</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Financeiro &amp; BI</div>
+        <a class="nav-item" data-page="relatorios"><i class="fas fa-chart-bar"></i><span class="label">Relatórios</span></a>
+        <a class="nav-item" data-page="financeiro"><i class="fas fa-dollar-sign"></i><span class="label">Financeiro</span></a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="av av-36">JS</div>
+        <div>
+          <div class="sidebar-user-name">Dr. João Silva</div>
+          <div class="sidebar-user-role">Administrador</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" id="menuBtn"><i class="fas fa-bars"></i></button>
+        <div class="search-wrap">
+          <i class="fas fa-search"></i>
+          <input type="text" class="search-input" placeholder="Buscar pacientes, agendamentos…"/>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-user">
+          <div class="av" style="width:34px;height:34px;font-size:.8rem;">JS</div>
+          <div>
+            <div class="topbar-user-name">Dr. João Silva</div>
+            <div class="topbar-user-role">Administrador</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="page-wrap">
+
+      <!-- PAGE: DASHBOARD -->
+      <div class="page active" id="page-dashboard">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Dashboard</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Dashboard</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-primary" onclick="openModal('modal-agendamento')"><i class="fas fa-plus"></i>Novo Agendamento</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-calendar-check"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Agendamentos Hoje</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-users"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Pacientes Ativos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic orange"><i class="fas fa-user-md"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i>5%</div></div><div class="stat-val">24</div><div class="stat-lbl">Profissionais</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic red"><i class="fas fa-dollar-sign"></i></div></div><div class="stat-val">R$ 0,00</div><div class="stat-lbl">Receita do Mês</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title">Próximos Agendamentos</span>
+              <div class="card-acts">
+                <button class="btn btn-ghost btn-sm" onclick="showToast('Filtrando…','info')"><i class="fas fa-filter"></i>Filtrar</button>
+                <button class="btn btn-outline btn-sm" onclick="showToast('Exportando…','info')"><i class="fas fa-download"></i>Exportar</button>
+              </div>
+            </div>
+            <div class="card-body" style="padding:0">
+              <div class="tbl-wrap">
+                <table class="tbl">
+                  <thead><tr><th>Paciente</th><th>Data/Hora</th><th>Procedimento</th><th>Status</th><th>Ações</th></tr></thead>
+                  <tbody><tr><td colspan="5" class="empty-state"><i class="fas fa-calendar-check"></i>Nenhum agendamento para hoje.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card mb-15">
+              <div class="card-head"><span class="card-title">Ações Rápidas</span></div>
+              <div class="card-body">
+                <div class="qa-grid">
+                  <div class="qa" onclick="openModal('modal-agendamento')"><div class="qa-icon"><i class="fas fa-calendar-plus"></i></div><div><div class="qa-name">Novo Agendamento</div><div class="qa-sub">Agendar consulta</div></div></div>
+                  <div class="qa" onclick="openModal('modal-paciente')"><div class="qa-icon"><i class="fas fa-user-plus"></i></div><div><div class="qa-name">Novo Paciente</div><div class="qa-sub">Cadastrar paciente</div></div></div>
+                  <div class="qa" onclick="navigate('relatorios')"><div class="qa-icon"><i class="fas fa-file-pdf"></i></div><div><div class="qa-name">Relatório</div><div class="qa-sub">Baixar relatório</div></div></div>
+                  <div class="qa" onclick="navigate('financeiro')"><div class="qa-icon"><i class="fas fa-chart-line"></i></div><div><div class="qa-name">Financeiro</div><div class="qa-sub">Ver receitas</div></div></div>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Hoje</span></div>
+              <div class="card-body">
+                <div class="cal-widget">
+                  <div class="cal-month" id="calMonth"></div>
+                  <div class="cal-day-num" id="calDay"></div>
+                  <div class="cal-day-name" id="calDayName"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /dashboard -->
+
+
+      <!-- PAGE: AGENDAMENTOS — zerado -->
+      <div class="page" id="page-agendamentos">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Agendamentos</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Agendamentos</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-outline btn-sm" onclick="showToast('Exportando…','info')"><i class="fas fa-download"></i>Exportar</button>
+            <button class="btn btn-primary" onclick="openModal('modal-agendamento')"><i class="fas fa-plus"></i>Novo Agendamento</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-check-circle"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Confirmados Hoje</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic yellow"><i class="fas fa-clock"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Aguardando</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-spinner"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Em Atendimento</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic red"><i class="fas fa-times-circle"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Cancelados</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Lista de Agendamentos</span>
+            <div class="card-acts">
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Filtrando por hoje…','info')"><i class="fas fa-calendar"></i>Hoje</button>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Filtrando por semana…','info')"><i class="fas fa-calendar-week"></i>Semana</button>
+              <button class="btn btn-ghost btn-sm" onclick="showToast('Filtrando por mês…','info')"><i class="fas fa-calendar-alt"></i>Mês</button>
+            </div>
+          </div>
+          <div class="card-body" style="padding:1rem 1.25rem 0">
+            <div class="filters-bar">
+              <span class="filter-chip active">Todos</span>
+              <span class="filter-chip">Confirmados</span>
+              <span class="filter-chip">Pendentes</span>
+              <span class="filter-chip">Em Atendimento</span>
+              <span class="filter-chip">Cancelados</span>
+              <div class="sf-search" style="max-width:200px;margin-left:auto"><i class="fas fa-search"></i><input type="text" placeholder="Buscar…"/></div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Paciente</th><th>Profissional</th><th>Data/Hora</th><th>Procedimento</th><th>Convênio</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody><tr><td colspan="7" class="empty-state"><i class="fas fa-calendar-check"></i>Nenhum agendamento encontrado. Clique em <strong>Novo Agendamento</strong> para começar.</td></tr></tbody>
+            </table>
+          </div>
+          <div style="padding:1rem 1.25rem">
+            <div class="pagination">
+              <button class="pg-btn"><i class="fas fa-chevron-left"></i></button>
+              <button class="pg-btn active">1</button>
+              <button class="pg-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /agendamentos -->
+
+
+      <!-- PAGE: PACIENTES — zerado -->
+      <div class="page" id="page-pacientes">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Pacientes</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Pacientes</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-outline btn-sm" onclick="showToast('Exportando…','info')"><i class="fas fa-file-export"></i>Exportar</button>
+            <button class="btn btn-primary" onclick="openModal('modal-paciente')"><i class="fas fa-user-plus"></i>Novo Paciente</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-users"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Total de Pacientes</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-user-check"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Pacientes Ativos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic orange"><i class="fas fa-user-clock"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Novos Este Mês</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic red"><i class="fas fa-user-slash"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Inativos</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">Lista de Pacientes</span>
+            <div class="card-acts"><div class="sf-search"><i class="fas fa-search"></i><input type="text" placeholder="Buscar paciente…"/></div></div>
+          </div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Paciente</th><th>Data Nasc.</th><th>CPF</th><th>Telefone</th><th>Convênio</th><th>Último Atend.</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody><tr><td colspan="8" class="empty-state"><i class="fas fa-users"></i>Nenhum paciente cadastrado. Clique em <strong>Novo Paciente</strong> para começar.</td></tr></tbody>
+            </table>
+          </div>
+          <div style="padding:1rem 1.25rem">
+            <div class="pagination">
+              <button class="pg-btn"><i class="fas fa-chevron-left"></i></button>
+              <button class="pg-btn active">1</button>
+              <button class="pg-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /pacientes -->
+
+
+      <!-- PAGE: PROFISSIONAIS -->
+      <div class="page" id="page-profissionais">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Profissionais</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Profissionais</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-primary" onclick="openModal('modal-profissional')"><i class="fas fa-plus"></i>Novo Profissional</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-user-md"></i></div><div class="stat-trend up"><i class="fas fa-arrow-up"></i>5%</div></div><div class="stat-val">24</div><div class="stat-lbl">Total</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-check"></i></div></div><div class="stat-val">20</div><div class="stat-lbl">Ativos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic orange"><i class="fas fa-stethoscope"></i></div></div><div class="stat-val">6</div><div class="stat-lbl">Especialidades</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic red"><i class="fas fa-calendar-times"></i></div></div><div class="stat-val">4</div><div class="stat-lbl">Férias / Licença</div></div>
+        </div>
+        <div class="prof-grid">
+          <div class="prof-card"><div class="prof-av">JS</div><div class="prof-name">Dr. João Silva</div><div class="prof-spec">Clínico Geral · CRM 12345</div><span class="badge green">Ativo</span><div class="prof-stats"><div><div class="prof-stat-val">48</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">4.9</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+          <div class="prof-card"><div class="prof-av" style="background:linear-gradient(135deg,#1E40AF,#3B82F6)">MS</div><div class="prof-name">Dra. Maria Santos</div><div class="prof-spec">Ortodontia · CRM 23456</div><span class="badge green">Ativo</span><div class="prof-stats"><div><div class="prof-stat-val">35</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">4.8</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+          <div class="prof-card"><div class="prof-av" style="background:linear-gradient(135deg,#6D28D9,#8B5CF6)">PC</div><div class="prof-name">Dr. Pedro Costa</div><div class="prof-spec">Periodontia · CRM 34567</div><span class="badge green">Ativo</span><div class="prof-stats"><div><div class="prof-stat-val">29</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">4.7</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+          <div class="prof-card"><div class="prof-av" style="background:linear-gradient(135deg,#B45309,#F59E0B)">RL</div><div class="prof-name">Dra. Renata Lima</div><div class="prof-spec">Endodontia · CRM 45678</div><span class="badge yellow">Férias</span><div class="prof-stats"><div><div class="prof-stat-val">22</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">4.9</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+          <div class="prof-card"><div class="prof-av" style="background:linear-gradient(135deg,#065F46,#10B981)">TO</div><div class="prof-name">Dr. Thiago Oliveira</div><div class="prof-spec">Implantodontia · CRM 56789</div><span class="badge green">Ativo</span><div class="prof-stats"><div><div class="prof-stat-val">18</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">5.0</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+          <div class="prof-card"><div class="prof-av" style="background:linear-gradient(135deg,#B91C1C,#EF4444)">CF</div><div class="prof-name">Dra. Carla Figueiredo</div><div class="prof-spec">Cirurgia Buco-Max · CRM 67890</div><span class="badge gray">Inativo</span><div class="prof-stats"><div><div class="prof-stat-val">0</div><div class="prof-stat-lbl">Consultas/mês</div></div><div><div class="prof-stat-val">4.6</div><div class="prof-stat-lbl">Avaliação</div></div></div><div class="prof-actions"><button class="btn btn-ghost btn-sm" onclick="openModal('modal-detalhe-prof')"><i class="fas fa-eye"></i>Ver</button><button class="btn btn-secondary btn-sm" onclick="showToast('Abrindo edição…','info')"><i class="fas fa-edit"></i>Editar</button></div></div>
+        </div>
+      </div><!-- /profissionais -->
+
+
+      <!-- PAGE: PROCEDIMENTOS -->
+      <div class="page" id="page-procedimentos">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Procedimentos</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Procedimentos</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-primary" onclick="openModal('modal-procedimento')"><i class="fas fa-plus"></i>Novo Procedimento</button>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Lista de Procedimentos</span><div class="card-acts"><div class="sf-search"><i class="fas fa-search"></i><input type="text" placeholder="Buscar…"/></div></div></div>
+            <div class="card-body">
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-stethoscope"></i></div><div><div class="proc-name">Consulta Geral</div><div class="proc-cat">Clínica Geral</div></div></div><div><div class="proc-price">R$ 150,00</div><div class="proc-dur">30 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-tooth"></i></div><div><div class="proc-name">Limpeza Dental</div><div class="proc-cat">Prevenção</div></div></div><div><div class="proc-price">R$ 200,00</div><div class="proc-dur">45 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-star"></i></div><div><div class="proc-name">Clareamento Dental</div><div class="proc-cat">Estética</div></div></div><div><div class="proc-price">R$ 800,00</div><div class="proc-dur">60 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-cut"></i></div><div><div class="proc-name">Extração Simples</div><div class="proc-cat">Cirurgia</div></div></div><div><div class="proc-price">R$ 350,00</div><div class="proc-dur">40 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-teeth"></i></div><div><div class="proc-name">Ortodontia (mensalidade)</div><div class="proc-cat">Ortodontia</div></div></div><div><div class="proc-price">R$ 450,00</div><div class="proc-dur">30 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-procedures"></i></div><div><div class="proc-name">Implante Dentário</div><div class="proc-cat">Implantodontia</div></div></div><div><div class="proc-price">R$ 3.200,00</div><div class="proc-dur">120 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-syringe"></i></div><div><div class="proc-name">Canal (endodontia)</div><div class="proc-cat">Endodontia</div></div></div><div><div class="proc-price">R$ 900,00</div><div class="proc-dur">90 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+              <div class="proc-row"><div class="proc-info"><div class="proc-ic"><i class="fas fa-x-ray"></i></div><div><div class="proc-name">Raio-X Panorâmico</div><div class="proc-cat">Diagnóstico</div></div></div><div><div class="proc-price">R$ 120,00</div><div class="proc-dur">15 min</div></div><div class="act-btns"><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Procedimento removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="card mb-15">
+              <div class="card-head"><span class="card-title">Por Categoria</span></div>
+              <div class="card-body">
+                <div class="tbl-wrap">
+                  <table class="tbl">
+                    <thead><tr><th>Categoria</th><th>Qtd.</th><th>Ticket Médio</th></tr></thead>
+                    <tbody>
+                      <tr><td>Clínica Geral</td><td>3</td><td>R$ 160,00</td></tr>
+                      <tr><td>Prevenção</td><td>2</td><td>R$ 180,00</td></tr>
+                      <tr><td>Estética</td><td>4</td><td>R$ 950,00</td></tr>
+                      <tr><td>Cirurgia</td><td>5</td><td>R$ 600,00</td></tr>
+                      <tr><td>Ortodontia</td><td>2</td><td>R$ 450,00</td></tr>
+                      <tr><td>Implantodontia</td><td>3</td><td>R$ 2.800,00</td></tr>
+                      <tr><td>Endodontia</td><td>2</td><td>R$ 850,00</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Mais Realizados</span></div>
+              <div class="card-body">
+                <div style="display:flex;flex-direction:column;gap:.625rem">
+                  <div class="flex-between"><span style="font-size:.85rem;font-weight:600">Consulta Geral</span><span class="badge green">312 este mês</span></div>
+                  <div class="flex-between"><span style="font-size:.85rem;font-weight:600">Limpeza Dental</span><span class="badge blue">287 este mês</span></div>
+                  <div class="flex-between"><span style="font-size:.85rem;font-weight:600">Clareamento</span><span class="badge yellow">143 este mês</span></div>
+                  <div class="flex-between"><span style="font-size:.85rem;font-weight:600">Extração</span><span class="badge gray">98 este mês</span></div>
+                  <div class="flex-between"><span style="font-size:.85rem;font-weight:600">Canal</span><span class="badge purple">67 este mês</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /procedimentos -->
+
+
+      <!-- PAGE: CONVÊNIOS — zerado -->
+      <div class="page" id="page-convenios">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Convênios</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Convênios</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-primary" onclick="openModal('modal-convenio')"><i class="fas fa-plus"></i>Novo Convênio</button>
+          </div>
+        </div>
+        <div class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-file-medical"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Convênios Ativos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-users"></i></div></div><div class="stat-val">0</div><div class="stat-lbl">Beneficiários</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic orange"><i class="fas fa-dollar-sign"></i></div></div><div class="stat-val">R$ 0,00</div><div class="stat-lbl">Repasse Este Mês</div></div>
+        </div>
+        <div class="conv-grid">
+          <div class="conv-empty">
+            <i class="fas fa-file-medical"></i>
+            <div class="conv-empty-title">Nenhum convênio cadastrado</div>
+            <div class="conv-empty-sub">Clique em <strong>Novo Convênio</strong> para adicionar.</div>
+            <button class="btn btn-primary" style="margin-top:1rem" onclick="openModal('modal-convenio')"><i class="fas fa-plus"></i>Novo Convênio</button>
+          </div>
+        </div>
+      </div><!-- /convenios -->
+
+
+      <!-- PAGE: USUÁRIOS -->
+      <div class="page" id="page-usuarios">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Usuários do Sistema</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Usuários</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-primary" onclick="openModal('modal-usuario')"><i class="fas fa-plus"></i>Novo Usuário</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic blue"><i class="fas fa-users-cog"></i></div></div><div class="stat-val">18</div><div class="stat-lbl">Total de Usuários</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic green"><i class="fas fa-user-check"></i></div></div><div class="stat-val">15</div><div class="stat-lbl">Usuários Ativos</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic orange"><i class="fas fa-shield-alt"></i></div></div><div class="stat-val">3</div><div class="stat-lbl">Administradores</div></div>
+          <div class="stat-card"><div class="stat-top"><div class="stat-ic red"><i class="fas fa-user-lock"></i></div></div><div class="stat-val">3</div><div class="stat-lbl">Inativos</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Lista de Usuários</span><div class="card-acts"><div class="sf-search"><i class="fas fa-search"></i><input type="text" placeholder="Buscar usuário…"/></div></div></div>
+          <div class="tbl-wrap">
+            <table class="tbl">
+              <thead><tr><th>Usuário</th><th>E-mail</th><th>Perfil</th><th>Último Acesso</th><th>Status</th><th>Ações</th></tr></thead>
+              <tbody>
+                <tr><td><div class="person-cell"><div class="av av-36">JS</div><div><div class="person-name">Dr. João Silva</div><div class="person-sub">joao.silva</div></div></div></td><td>joao@healix.com</td><td><span class="role-chip role-admin"><i class="fas fa-crown"></i>Administrador</span></td><td>16/03/2026 08:45</td><td><span class="badge green">Ativo</span></td><td><div class="act-btns"><button class="act-btn" onclick="showToast('Visualizando usuário…','info')" title="Ver"><i class="fas fa-eye"></i></button><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Usuário desativado!','warning')" title="Desativar"><i class="fas fa-ban"></i></button></div></td></tr>
+                <tr><td><div class="person-cell"><div class="av av-36" style="background:linear-gradient(135deg,#1E40AF,#3B82F6)">MS</div><div><div class="person-name">Dra. Maria Santos</div><div class="person-sub">maria.santos</div></div></div></td><td>maria@healix.com</td><td><span class="role-chip role-medico"><i class="fas fa-user-md"></i>Médico</span></td><td>16/03/2026 07:30</td><td><span class="badge green">Ativo</span></td><td><div class="act-btns"><button class="act-btn" onclick="showToast('Visualizando usuário…','info')" title="Ver"><i class="fas fa-eye"></i></button><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Usuário desativado!','warning')" title="Desativar"><i class="fas fa-ban"></i></button></div></td></tr>
+                <tr><td><div class="person-cell"><div class="av av-36" style="background:linear-gradient(135deg,#065F46,#10B981)">CA</div><div><div class="person-name">Carla Andrade</div><div class="person-sub">carla.andrade</div></div></div></td><td>carla@healix.com</td><td><span class="role-chip role-recep"><i class="fas fa-concierge-bell"></i>Recepcionista</span></td><td>16/03/2026 09:00</td><td><span class="badge green">Ativo</span></td><td><div class="act-btns"><button class="act-btn" onclick="showToast('Visualizando usuário…','info')" title="Ver"><i class="fas fa-eye"></i></button><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Usuário desativado!','warning')" title="Desativar"><i class="fas fa-ban"></i></button></div></td></tr>
+                <tr><td><div class="person-cell"><div class="av av-36" style="background:linear-gradient(135deg,#5B21B6,#7C3AED)">FM</div><div><div class="person-name">Felipe Moraes</div><div class="person-sub">felipe.moraes</div></div></div></td><td>felipe@healix.com</td><td><span class="role-chip role-financ"><i class="fas fa-chart-line"></i>Financeiro</span></td><td>15/03/2026 16:45</td><td><span class="badge green">Ativo</span></td><td><div class="act-btns"><button class="act-btn" onclick="showToast('Visualizando usuário…','info')" title="Ver"><i class="fas fa-eye"></i></button><button class="act-btn" onclick="showToast('Abrindo edição…','info')" title="Editar"><i class="fas fa-edit"></i></button><button class="act-btn danger" onclick="showToast('Usuário desativado!','warning')" title="Desativar"><i class="fas fa-ban"></i></button></div></td></tr>
+                <tr><td><div class="person-cell"><div class="av av-36" style="background:#E5E7EB;color:#6B7280">LR</div><div><div class="person-name">Lúcia Rezende</div><div class="person-sub">lucia.rezende</div></div></div></td><td>lucia@healix.com</td><td><span class="role-chip role-recep"><i class="fas fa-concierge-bell"></i>Recepcionista</span></td><td>10/02/2026 14:00</td><td><span class="badge gray">Inativo</span></td><td><div class="act-btns"><button class="act-btn" onclick="showToast('Visualizando usuário…','info')" title="Ver"><i class="fas fa-eye"></i></button><button class="act-btn" onclick="showToast('Usuário ativado!','success')" title="Ativar"><i class="fas fa-check"></i></button><button class="act-btn danger" onclick="showToast('Usuário removido!','warning')" title="Remover"><i class="fas fa-trash"></i></button></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="padding:1rem 1.25rem">
+            <div class="pagination">
+              <button class="pg-btn"><i class="fas fa-chevron-left"></i></button>
+              <button class="pg-btn active">1</button>
+              <button class="pg-btn">2</button>
+              <button class="pg-btn"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div><!-- /usuarios -->
+
+
+      <!-- PAGE: RELATÓRIOS -->
+      <div class="page" id="page-relatorios">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Relatórios</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Relatórios</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-outline btn-sm" onclick="showToast('Selecionando período…','info')"><i class="fas fa-filter"></i>Período</button>
+            <button class="btn btn-primary" onclick="showToast('Gerando relatório PDF…','info')"><i class="fas fa-file-pdf"></i>Exportar PDF</button>
+          </div>
+        </div>
+        <div class="report-grid mb-2">
+          <div class="report-card" onclick="showToast('Gerando relatório de agendamentos…','info')"><div class="report-ic" style="background:#DBEAFE;color:#1D4ED8"><i class="fas fa-calendar-check"></i></div><h4>Agendamentos</h4><p>Relatório completo de consultas, cancelamentos e taxa de comparecimento.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+          <div class="report-card" onclick="showToast('Gerando relatório de pacientes…','info')"><div class="report-ic" style="background:#D1FAE5;color:#065F46"><i class="fas fa-users"></i></div><h4>Pacientes</h4><p>Cadastro completo, novos pacientes, taxa de retenção e perfil demográfico.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+          <div class="report-card" onclick="showToast('Gerando relatório financeiro…','info')"><div class="report-ic" style="background:#FEF3C7;color:#92400E"><i class="fas fa-dollar-sign"></i></div><h4>Financeiro</h4><p>Receitas, despesas, inadimplência e projeção de faturamento.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+          <div class="report-card" onclick="showToast('Gerando relatório de convênios…','info')"><div class="report-ic" style="background:#EDE9FE;color:#5B21B6"><i class="fas fa-file-medical"></i></div><h4>Convênios</h4><p>Repasses por operadora, glosas, faturamento e pendências de cobrança.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+          <div class="report-card" onclick="showToast('Gerando relatório de produtividade…','info')"><div class="report-ic" style="background:#CCFBF1;color:#0D9488"><i class="fas fa-user-md"></i></div><h4>Produtividade Médica</h4><p>Desempenho por profissional, procedimentos realizados e receita gerada.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+          <div class="report-card" onclick="showToast('Gerando relatório de procedimentos…','info')"><div class="report-ic" style="background:#FFE4E6;color:#BE123C"><i class="fas fa-stethoscope"></i></div><h4>Procedimentos</h4><p>Procedimentos mais realizados, ticket médio e distribuição por categoria.</p><div style="margin-top:.875rem"><button class="btn btn-ghost btn-sm" onclick="event.stopPropagation();showToast('Baixando…','info')"><i class="fas fa-download"></i>Baixar</button></div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Agendamentos por Mês (2025)</span></div>
+            <div class="card-body">
+              <div class="chart-bars">
+                <div class="chart-bar" style="height:65%"></div><div class="chart-bar" style="height:72%"></div><div class="chart-bar" style="height:58%"></div><div class="chart-bar" style="height:80%"></div><div class="chart-bar" style="height:75%"></div><div class="chart-bar" style="height:90%"></div><div class="chart-bar" style="height:85%"></div><div class="chart-bar" style="height:78%"></div><div class="chart-bar" style="height:88%"></div><div class="chart-bar" style="height:95%"></div><div class="chart-bar" style="height:100%"></div><div class="chart-bar secondary" style="height:82%"></div>
+              </div>
+              <div class="chart-labels"><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span><span>Out</span><span>Nov</span><span>Dez</span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Top Procedimentos</span></div>
+            <div class="card-body">
+              <div style="display:flex;flex-direction:column;gap:.875rem">
+                <div><div class="flex-between mb-1"><span style="font-size:.85rem;font-weight:700">Consulta Geral</span><span style="font-size:.8rem;color:var(--text-muted)">312 (26%)</span></div><div style="height:8px;background:var(--bg);border-radius:4px"><div style="height:100%;width:26%;background:linear-gradient(90deg,var(--primary),var(--primary-light));border-radius:4px"></div></div></div>
+                <div><div class="flex-between mb-1"><span style="font-size:.85rem;font-weight:700">Limpeza Dental</span><span style="font-size:.8rem;color:var(--text-muted)">287 (24%)</span></div><div style="height:8px;background:var(--bg);border-radius:4px"><div style="height:100%;width:24%;background:linear-gradient(90deg,#2563EB,#60A5FA);border-radius:4px"></div></div></div>
+                <div><div class="flex-between mb-1"><span style="font-size:.85rem;font-weight:700">Clareamento</span><span style="font-size:.8rem;color:var(--text-muted)">143 (12%)</span></div><div style="height:8px;background:var(--bg);border-radius:4px"><div style="height:100%;width:12%;background:linear-gradient(90deg,#D97706,#FBBF24);border-radius:4px"></div></div></div>
+                <div><div class="flex-between mb-1"><span style="font-size:.85rem;font-weight:700">Extração</span><span style="font-size:.8rem;color:var(--text-muted)">98 (8%)</span></div><div style="height:8px;background:var(--bg);border-radius:4px"><div style="height:100%;width:8%;background:linear-gradient(90deg,#7C3AED,#A78BFA);border-radius:4px"></div></div></div>
+                <div><div class="flex-between mb-1"><span style="font-size:.85rem;font-weight:700">Outros</span><span style="font-size:.8rem;color:var(--text-muted)">360 (30%)</span></div><div style="height:8px;background:var(--bg);border-radius:4px"><div style="height:100%;width:30%;background:linear-gradient(90deg,#6B7280,#9CA3AF);border-radius:4px"></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /relatorios -->
+
+
+      <!-- PAGE: FINANCEIRO — zerado -->
+      <div class="page" id="page-financeiro">
+        <div class="ph">
+          <div>
+            <div class="ph-title">Financeiro</div>
+            <div class="ph-crumb"><a href="#">Início</a><i class="fas fa-chevron-right"></i><span>Financeiro</span></div>
+          </div>
+          <div class="ph-actions">
+            <button class="btn btn-ghost btn-sm" onclick="showToast('Selecionando período…','info')"><i class="fas fa-filter"></i>Período</button>
+            <button class="btn btn-outline btn-sm" onclick="showToast('Exportando…','info')"><i class="fas fa-download"></i>Exportar</button>
+            <button class="btn btn-primary" onclick="openModal('modal-lancamento')"><i class="fas fa-plus"></i>Novo Lançamento</button>
+          </div>
+        </div>
+        <div class="fin-summary">
+          <div class="fin-card"><div class="fin-card-lbl"><i class="fas fa-arrow-up" style="color:var(--success)"></i> Receitas</div><div class="fin-card-val income">R$ 0,00</div><div class="fin-card-sub">Nenhum lançamento</div></div>
+          <div class="fin-card"><div class="fin-card-lbl"><i class="fas fa-arrow-down" style="color:var(--error)"></i> Despesas</div><div class="fin-card-val expense">R$ 0,00</div><div class="fin-card-sub">Nenhum lançamento</div></div>
+          <div class="fin-card"><div class="fin-card-lbl"><i class="fas fa-balance-scale" style="color:var(--primary)"></i> Resultado Líquido</div><div class="fin-card-val balance">R$ 0,00</div><div class="fin-card-sub">Margem: —</div></div>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Lançamentos Recentes</span><div class="card-acts"><div class="sf-search"><i class="fas fa-search"></i><input type="text" placeholder="Buscar…"/></div></div></div>
+            <div class="tbl-wrap">
+              <table class="tbl">
+                <thead><tr><th>Descrição</th><th>Categoria</th><th>Data</th><th>Valor</th><th>Tipo</th><th>Status</th></tr></thead>
+                <tbody><tr><td colspan="6" class="empty-state"><i class="fas fa-dollar-sign"></i>Nenhum lançamento registrado. Clique em <strong>Novo Lançamento</strong> para começar.</td></tr></tbody>
+              </table>
+            </div>
+            <div style="padding:1rem 1.25rem">
+              <div class="pagination">
+                <button class="pg-btn"><i class="fas fa-chevron-left"></i></button>
+                <button class="pg-btn active">1</button>
+                <button class="pg-btn"><i class="fas fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="card mb-15">
+              <div class="card-head"><span class="card-title">Receita por Convênio</span></div>
+              <div class="card-body">
+                <div class="empty-state-block"><i class="fas fa-chart-pie"></i><span>Sem dados disponíveis</span></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-head"><span class="card-title">Inadimplência</span></div>
+              <div class="card-body">
+                <div style="text-align:center;margin-bottom:.875rem">
+                  <div style="font-size:1.8rem;font-weight:800;color:var(--error)">R$ 0,00</div>
+                  <div style="font-size:.8rem;color:var(--text-muted)">Nenhuma pendência</div>
+                </div>
+                <button class="btn btn-danger btn-sm" style="width:100%;justify-content:center" onclick="showToast('Nenhuma cobrança pendente.','info')"><i class="fas fa-bell"></i>Enviar Cobranças</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /financeiro -->
+
+    </div><!-- /page-wrap -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- TOAST -->
+<div class="toast-box" id="toastBox"></div>
+
+<!-- MODAIS -->
+
+<!-- Novo Agendamento -->
+<div class="overlay" id="modal-agendamento">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Agendamento</h3><button class="modal-close" onclick="closeModal('modal-agendamento')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg"><label>Paciente</label><select class="fi"><option value="">Selecione…</option><option>Maria Rodrigues</option><option>Jose Santos</option><option>Ana Costa</option><option>Pedro Lima</option></select></div>
+        <div class="fg"><label>Procedimento</label><select class="fi"><option value="">Selecione…</option><option>Consulta Geral</option><option>Limpeza Dental</option><option>Clareamento</option><option>Extracao</option><option>Implante</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Data</label><input type="date" class="fi"/></div>
+        <div class="fg"><label>Horario</label><input type="time" class="fi"/></div>
+      </div>
+      <div class="fg"><label>Profissional</label><select class="fi"><option value="">Selecione…</option><option>Dr. Joao Silva</option><option>Dra. Maria Santos</option><option>Dr. Pedro Costa</option></select></div>
+      <div class="fg"><label>Convenio</label><select class="fi"><option>Particular</option><option>Unimed</option><option>Bradesco Saude</option><option>Amil</option><option>SulAmerica</option></select></div>
+      <div class="fg"><label>Observacoes</label><textarea class="fi" rows="3" placeholder="Observacoes adicionais…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-agendamento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-agendamento');showToast('Agendamento criado com sucesso!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Paciente -->
+<div class="overlay" id="modal-paciente">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h3>Novo Paciente</h3><button class="modal-close" onclick="closeModal('modal-paciente')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg"><label>Nome Completo</label><input type="text" class="fi" placeholder="Nome do paciente"/></div>
+        <div class="fg"><label>Data de Nascimento</label><input type="date" class="fi"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>CPF</label><input type="text" class="fi" placeholder="000.000.000-00"/></div>
+        <div class="fg"><label>RG</label><input type="text" class="fi" placeholder="00.000.000-0"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Telefone</label><input type="text" class="fi" placeholder="(48) 99999-9999"/></div>
+        <div class="fg"><label>E-mail</label><input type="email" class="fi" placeholder="paciente@email.com"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Convenio</label><select class="fi"><option>Particular</option><option>Unimed</option><option>Bradesco Saude</option><option>Amil</option></select></div>
+        <div class="fg"><label>Nr Carteirinha</label><input type="text" class="fi" placeholder="Numero do convenio"/></div>
+      </div>
+      <div class="fg"><label>Endereco</label><input type="text" class="fi" placeholder="Rua, numero, bairro, cidade"/></div>
+      <div class="fg"><label>Observacoes / Anamnese</label><textarea class="fi" rows="3" placeholder="Alergias, condicoes especiais…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-paciente')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-paciente');showToast('Paciente cadastrado com sucesso!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ficha do Paciente -->
+<div class="overlay" id="modal-detalhe-paciente">
+  <div class="modal modal-lg">
+    <div class="modal-head"><h3>Ficha do Paciente</h3><button class="modal-close" onclick="closeModal('modal-detalhe-paciente')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)">
+        <div class="av" style="width:60px;height:60px;font-size:1.4rem;font-weight:800">MR</div>
+        <div><div style="font-size:1.1rem;font-weight:800">Maria Rodrigues</div><div style="color:var(--text-muted);font-size:.85rem">Paciente desde Jan/2020</div></div>
+        <div style="margin-left:auto"><span class="badge green">Ativo</span></div>
+      </div>
+      <div class="form-row">
+        <div>
+          <div class="detail-row"><span class="detail-lbl">Data de Nascimento</span><span class="detail-val">12/03/1985 (40 anos)</span></div>
+          <div class="detail-row"><span class="detail-lbl">CPF</span><span class="detail-val">123.456.789-00</span></div>
+          <div class="detail-row"><span class="detail-lbl">Telefone</span><span class="detail-val">(48) 99999-9999</span></div>
+          <div class="detail-row"><span class="detail-lbl">E-mail</span><span class="detail-val">maria@email.com</span></div>
+        </div>
+        <div>
+          <div class="detail-row"><span class="detail-lbl">Convenio</span><span class="detail-val">Unimed</span></div>
+          <div class="detail-row"><span class="detail-lbl">Carteirinha</span><span class="detail-val">UN-987654321</span></div>
+          <div class="detail-row"><span class="detail-lbl">Ultimo Atend.</span><span class="detail-val">10/01/2025</span></div>
+          <div class="detail-row"><span class="detail-lbl">Total de Visitas</span><span class="detail-val">14</span></div>
+        </div>
+      </div>
+      <div style="margin-top:1rem">
+        <div style="font-size:.85rem;font-weight:700;color:var(--text-muted);margin-bottom:.5rem">HISTORICO RECENTE</div>
+        <table class="tbl">
+          <thead><tr><th>Data</th><th>Procedimento</th><th>Profissional</th><th>Valor</th></tr></thead>
+          <tbody>
+            <tr><td>10/01/2025</td><td>Consulta Geral</td><td>Dr. Joao Silva</td><td>R$ 150,00</td></tr>
+            <tr><td>12/11/2024</td><td>Limpeza Dental</td><td>Dra. Maria Santos</td><td>R$ 200,00</td></tr>
+            <tr><td>03/09/2024</td><td>Clareamento</td><td>Dr. Pedro Costa</td><td>R$ 800,00</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-detalhe-paciente')">Fechar</button>
+      <button class="btn btn-secondary" onclick="openModal('modal-agendamento');closeModal('modal-detalhe-paciente')"><i class="fas fa-calendar-plus"></i>Agendar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-detalhe-paciente');showToast('Abrindo edicao…','info')"><i class="fas fa-edit"></i>Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Profissional -->
+<div class="overlay" id="modal-profissional">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Profissional</h3><button class="modal-close" onclick="closeModal('modal-profissional')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg"><label>Nome Completo</label><input type="text" class="fi" placeholder="Nome do profissional"/></div>
+        <div class="fg"><label>CRM / CRO</label><input type="text" class="fi" placeholder="Nr do conselho"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Especialidade</label><select class="fi"><option>Clinico Geral</option><option>Ortodontia</option><option>Periodontia</option><option>Endodontia</option><option>Implantodontia</option><option>Cirurgia</option></select></div>
+        <div class="fg"><label>Telefone</label><input type="text" class="fi" placeholder="(48) 99999-9999"/></div>
+      </div>
+      <div class="fg"><label>E-mail</label><input type="email" class="fi" placeholder="profissional@email.com"/></div>
+      <div class="fg"><label>Horario de Atendimento</label><input type="text" class="fi" placeholder="Ex: Seg-Sex 08:00-18:00"/></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-profissional')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-profissional');showToast('Profissional cadastrado!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Ficha do Profissional -->
+<div class="overlay" id="modal-detalhe-prof">
+  <div class="modal">
+    <div class="modal-head"><h3>Ficha do Profissional</h3><button class="modal-close" onclick="closeModal('modal-detalhe-prof')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:1.25rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border)">
+        <div class="av" style="width:60px;height:60px;font-size:1.4rem;font-weight:800">JS</div>
+        <div><div style="font-size:1.1rem;font-weight:800">Dr. Joao Silva</div><div style="color:var(--text-muted);font-size:.85rem">Clinico Geral - CRM 12345</div></div>
+        <div style="margin-left:auto"><span class="badge green">Ativo</span></div>
+      </div>
+      <div class="detail-row"><span class="detail-lbl">Especialidade</span><span class="detail-val">Clinica Geral</span></div>
+      <div class="detail-row"><span class="detail-lbl">Telefone</span><span class="detail-val">(48) 91111-1111</span></div>
+      <div class="detail-row"><span class="detail-lbl">E-mail</span><span class="detail-val">joao.silva@healix.com</span></div>
+      <div class="detail-row"><span class="detail-lbl">Horario</span><span class="detail-val">Seg-Sex 08:00-17:00</span></div>
+      <div class="detail-row"><span class="detail-lbl">Consultas este mes</span><span class="detail-val">48</span></div>
+      <div class="detail-row"><span class="detail-lbl">Avaliacao media</span><span class="detail-val">4.9 / 5.0</span></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-detalhe-prof')">Fechar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-detalhe-prof');showToast('Abrindo edicao…','info')"><i class="fas fa-edit"></i>Editar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Procedimento -->
+<div class="overlay" id="modal-procedimento">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Procedimento</h3><button class="modal-close" onclick="closeModal('modal-procedimento')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="fg"><label>Nome do Procedimento</label><input type="text" class="fi" placeholder="Ex: Limpeza Dental"/></div>
+      <div class="form-row">
+        <div class="fg"><label>Categoria</label><select class="fi"><option>Clinica Geral</option><option>Prevencao</option><option>Estetica</option><option>Cirurgia</option><option>Ortodontia</option><option>Endodontia</option><option>Implantodontia</option></select></div>
+        <div class="fg"><label>Duracao (minutos)</label><input type="number" class="fi" placeholder="30"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Valor Particular (R$)</label><input type="number" class="fi" placeholder="0,00"/></div>
+        <div class="fg"><label>Codigo TUSS</label><input type="text" class="fi" placeholder="Codigo tabela"/></div>
+      </div>
+      <div class="fg"><label>Descricao</label><textarea class="fi" rows="3" placeholder="Descricao do procedimento…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-procedimento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-procedimento');showToast('Procedimento cadastrado!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Convenio -->
+<div class="overlay" id="modal-convenio">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Convenio</h3><button class="modal-close" onclick="closeModal('modal-convenio')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="fg"><label>Nome do Convenio</label><input type="text" class="fi" placeholder="Ex: Unimed"/></div>
+      <div class="form-row">
+        <div class="fg"><label>Codigo ANS</label><input type="text" class="fi" placeholder="000000"/></div>
+        <div class="fg"><label>CNPJ</label><input type="text" class="fi" placeholder="00.000.000/0001-00"/></div>
+      </div>
+      <div class="form-row">
+        <div class="fg"><label>Prazo de Pagamento (dias)</label><input type="number" class="fi" placeholder="30"/></div>
+        <div class="fg"><label>Contato</label><input type="text" class="fi" placeholder="Telefone / e-mail"/></div>
+      </div>
+      <div class="fg"><label>Observacoes</label><textarea class="fi" rows="3" placeholder="Condicoes especiais do contrato…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-convenio')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-convenio');showToast('Convenio cadastrado!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Usuario -->
+<div class="overlay" id="modal-usuario">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Usuario</h3><button class="modal-close" onclick="closeModal('modal-usuario')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg"><label>Nome Completo</label><input type="text" class="fi" placeholder="Nome do usuario"/></div>
+        <div class="fg"><label>Login</label><input type="text" class="fi" placeholder="nome.sobrenome"/></div>
+      </div>
+      <div class="fg"><label>E-mail</label><input type="email" class="fi" placeholder="usuario@healix.com"/></div>
+      <div class="form-row">
+        <div class="fg"><label>Perfil de Acesso</label><select class="fi"><option>Administrador</option><option>Medico</option><option>Recepcionista</option><option>Financeiro</option></select></div>
+        <div class="fg"><label>Senha Inicial</label><input type="password" class="fi" placeholder="••••••••"/></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-usuario')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-usuario');showToast('Usuario criado com sucesso!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Novo Lancamento Financeiro -->
+<div class="overlay" id="modal-lancamento">
+  <div class="modal">
+    <div class="modal-head"><h3>Novo Lancamento</h3><button class="modal-close" onclick="closeModal('modal-lancamento')"><i class="fas fa-times"></i></button></div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="fg"><label>Tipo</label><select class="fi"><option>Receita</option><option>Despesa</option></select></div>
+        <div class="fg"><label>Data</label><input type="date" class="fi"/></div>
+      </div>
+      <div class="fg"><label>Descricao</label><input type="text" class="fi" placeholder="Ex: Consulta - Paciente X"/></div>
+      <div class="form-row">
+        <div class="fg"><label>Valor (R$)</label><input type="number" class="fi" placeholder="0,00"/></div>
+        <div class="fg"><label>Categoria</label><select class="fi"><option>Consultas</option><option>Procedimentos</option><option>Convenios</option><option>Infraestrutura</option><option>RH</option><option>Suprimentos</option><option>Outros</option></select></div>
+      </div>
+      <div class="fg"><label>Observacoes</label><textarea class="fi" rows="2" placeholder="Detalhes adicionais…"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('modal-lancamento')">Cancelar</button>
+      <button class="btn btn-primary" onclick="closeModal('modal-lancamento');showToast('Lancamento registrado!','success')"><i class="fas fa-save"></i>Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
